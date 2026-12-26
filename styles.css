@@ -486,3 +486,30 @@ body{background:radial-gradient(ellipse at 85% 8%,#536b8720,transparent 44%),lin
 .dashboard-link:hover{color:#fff;text-decoration-color:currentColor}
 .dashboard-link:focus-visible{outline:1px solid #b8cde6;outline-offset:4px}
 .directory-details .dashboard-link{margin-inline-start:18px;margin-bottom:0}
+
+/* Continuous silent motion, with the portrait kept still. */
+.mast{position:relative;isolation:isolate}
+.live-scene{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;mask-image:linear-gradient(to right,transparent 12%,#000 55%),linear-gradient(to bottom,transparent,#000 12%,#000 87%,transparent);mask-composite:intersect}
+.cover-lines{display:none}
+.cover-picture{z-index:-1}
+.cover:before{content:"";position:absolute;inset:-4% -5%;z-index:-3;pointer-events:none;background:radial-gradient(ellipse at 78% 45%,#6383ad18,transparent 55%);animation:hero-breathe 10s ease-in-out infinite alternate}
+@keyframes hero-breathe{to{transform:translate(-3%,4%) scale(1.12);opacity:.6}}
+.work-card:before{opacity:.7;animation:card-sweep 9s ease-in-out infinite;animation-delay:var(--card-phase,0s)}
+.work-card:nth-child(2){--card-phase:-2s}
+.work-card:nth-child(3){--card-phase:-4s}
+.work-card:nth-child(4){--card-phase:-6s}
+.work-card:hover:before{animation:card-sweep 2.8s ease-in-out infinite}
+.tool-group{position:relative;overflow:hidden}
+.tool-group:before{content:"";pointer-events:none;position:absolute;top:0;left:-50%;height:1px;width:40%;background:linear-gradient(90deg,transparent,#b2c9e58c,transparent);animation:skill-flow 6s var(--phase,0s) ease-in-out infinite}
+@keyframes skill-flow{to{left:110%}}
+.cover-role{animation:role-breathe 7s ease-in-out infinite}
+@keyframes role-breathe{0%,100%{color:#afc0d6}50%{color:#dae6f6}}
+.cover h1{animation-duration:7s}
+.contact-actions .email-link{background:linear-gradient(100deg,#c0d0e4,#f3f6fc,#a0b4ce);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:title-light 8s ease-in-out infinite}
+.directory summary{transition:padding .35s,background .35s}
+.directory summary:hover{padding-inline:12px;background:#b9c9e306}
+.work-card:active{transform:scale(.993)}
+.skill-chip{transition:transform .3s,background .3s,border-color .3s}
+@media(max-width:640px){.live-scene{opacity:.6}.cover:before{inset:0}.work-card:before{animation-duration:12s}}
+@media(prefers-reduced-motion:reduce){.cover:before,.work-card:before,.tool-group:before,.cover-role,.contact-actions .email-link{animation:none}.contact-actions .email-link{background:none;color:#d0dce9}.work-card:active{transform:none}}
+.mast{overflow:clip}

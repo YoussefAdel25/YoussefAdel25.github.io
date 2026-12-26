@@ -46,7 +46,7 @@
         if(!entry.isIntersecting)continue;
         entry.target.animate(
           [{opacity:.15,transform:'translateY(48px)'},{opacity:1,transform:'translateY(0)'}],
-          {duration:950,delay:Number(entry.target.dataset.stagger||0),easing:'cubic-bezier(.16,1,.3,1)'});
+          {duration:1050,delay:Number(entry.target.dataset.stagger||0),easing:'cubic-bezier(.16,1,.3,1)'});
         if(entry.target.classList.contains('work-card')){
           entry.target.querySelectorAll('.project-copy>*').forEach((child,i)=>child.animate(
             [{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],
@@ -104,5 +104,74 @@
     else enhanceMotion();
   });
   enhanceMotion();updateProgress();
+
+  // Continuous original canvas scene. No video download or external runtime.
+  const scene=document.createElement('canvas');
+  scene.className='live-scene';scene.setAttribute('aria-hidden','true');$('.mast').prepend(scene);
+  const context=scene.getContext('2d');
+  let sceneWidth=0,sceneHeight=0,frame=0,lastFrame=0;
+  const sceneArea=$('.mast');
+  function fitScene(){
+    const r=sceneArea.getBoundingClientRect(),ratio=Math.min(devicePixelRatio||1,1.5);
+    sceneWidth=r.width;sceneHeight=r.height;
+    scene.width=Math.round(r.width*ratio);scene.height=Math.round(r.height*ratio);
+    context.setTransform(ratio,0,0,ratio,0,0);
+  }
+  function sceneLine(points,color,width=1){
+    context.beginPath();points.forEach((p,i)=>i?context.lineTo(p[0],p[1]):context.moveTo(p[0],p[1]));
+    context.strokeStyle=color;context.lineWidth=width;context.stroke();
+  }
+  function drawScene(now){
+    frame=0;
+    if(document.hidden)return;
+    if(now-lastFrame<32){frame=requestAnimationFrame(drawScene);return}
+    lastFrame=now;
+    const w=sceneWidth,h=sceneHeight,time=now*.0002;
+    context.clearRect(0,0,w,h);
+    const mobile=w<700,cx=w*(mobile?.55:.65),cy=h*(mobile?.65:.52),radius=Math.min(w*.42,h*.6);
+    const project=(x,y,z)=>{
+      const rot=time*.22,xx=x*Math.cos(rot)-z*Math.sin(rot),zz=x*Math.sin(rot)+z*Math.cos(rot);
+      const scale=850/(1000+zz);
+      return [cx+xx*scale,cy+(y+zz*.32)*scale];
+    };
+    // Orbiting geometric planes and travelling signals.
+    for(let ring=0;ring<3;ring++){
+      const points=[];
+      for(let i=0;i<=90;i++){
+        const a=i/90*Math.PI*2;
+        points.push(project(Math.cos(a)*radius,Math.sin(a)*radius*.22+(ring-1)*78,Math.sin(a)*radius));
+      }
+      sceneLine(points,'rgba(140,176,216,'+(mobile?.11:.2)+')',.8);
+      for(let n=0;n<3;n++){
+        const a=time*(.5+ring*.15)+n*Math.PI*2/3;
+        const point=project(Math.cos(a)*radius,Math.sin(a)*radius*.22+(ring-1)*78,Math.sin(a)*radius);
+        const glow=context.createRadialGradient(point[0],point[1],0,point[0],point[1],12);
+        glow.addColorStop(0,'rgba(175,205,241,.4)');glow.addColorStop(1,'rgba(175,205,241,0)');
+        context.fillStyle=glow;context.fillRect(point[0]-12,point[1]-12,24,24);
+        context.beginPath();context.arc(point[0],point[1],1.8,0,Math.PI*2);context.fillStyle='#aec6e4';context.fill();
+      }
+    }
+    for(let i=0;i<18;i++){
+      const a=i*2.39996+time*.09;
+      const p=project(Math.cos(a)*radius*(.4+(i%4)*.2),Math.sin(a*1.5)*radius*.45,Math.sin(a)*radius);
+      context.fillStyle='rgba(179,202,230,.23)';context.fillRect(p[0],p[1],1.5,1.5);
+    }
+    // Slow moving horizontal lines give depth without crossing the text at full opacity.
+    for(let i=0;i<5;i++){
+      const y=((i/5+time*.018)%1)*h;
+      sceneLine([[w*.52,y],[w*.91,y]],'rgba(148,175,209,.045)',.7);
+    }
+    if(!motionPreference.matches)frame=requestAnimationFrame(drawScene);
+  }
+  function runScene(){
+    cancelAnimationFrame(frame);fitScene();
+    if(!document.hidden)frame=requestAnimationFrame(drawScene);
+  }
+  new ResizeObserver(runScene).observe(sceneArea);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(frame);frame=0}else runScene()});
+  motionPreference.addEventListener('change',runScene);
+  runScene();
+  // Repeated card halo motion stays behind readable text.
+  $$('.tool-group').forEach((el,i)=>el.style.setProperty('--phase',(-i*2)+'s'));
 
 })();
