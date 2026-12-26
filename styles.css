@@ -252,3 +252,9 @@ body{background:radial-gradient(ellipse at 90% 5%,#47334b88,transparent 38%),rad
  .cover-contact a{font-size:14px}
 }
 @media(prefers-reduced-motion:reduce){.work-card:hover{transform:none}}
+.my-role{border-top:1px solid #ffffff22;padding-top:15px;margin-top:5px}
+.my-role strong{font-size:15px;color:#e8c6ff}
+.my-role p{font-size:15px;margin-top:7px}
+.project-visit{display:inline-flex;align-self:flex-start;padding:10px 16px;border:1px solid #d2b6fa66;border-radius:7px;color:#f2d0b3;margin-top:18px;font-size:15px}
+.project-visit:hover{background:#ffffff12}
+.directory-details li{color:var(--muted);font-size:16px;line-height:1.7;margin-block:7px}

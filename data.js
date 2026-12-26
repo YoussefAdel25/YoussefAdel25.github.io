@@ -1,4 +1,3 @@
-/* Public contribution descriptions. */
 window.PORTFOLIO = {
   "projects": [
     {
@@ -173,70 +172,25 @@ window.PORTFOLIO = {
         "Hiding an action on screen is only the first step. The server also checks permissions before accepting a request.",
         "إخفاء الزر لوحده مش كفاية. الخادم بيتحقق من الصلاحيات قبل ما ينفّذ أي إجراء."
       ],
-      "demo": {
-        "heading": [
-          "Leave request",
-          "طلب إجازة"
+      "overview": [
+        "A business management platform that brings employee administration and day-to-day operations into one system.",
+        "منصة لإدارة الشركات بتجمع شؤون الموظفين والعمليات اليومية في نظام واحد."
+      ],
+      "features": [
+        [
+          "Employee records, attendance, leave requests and approval workflows.",
+          "ملفات الموظفين والحضور والإجازات ودورات الموافقات."
         ],
-        "action": [
-          "Switch to manager",
-          "اعرض كمدير"
+        [
+          "Recruitment, purchasing, inventory, sales and operational reports.",
+          "التوظيف والمشتريات والمخزون والمبيعات وتقارير التشغيل."
         ],
-        "reset": [
-          "Switch to employee",
-          "اعرض كموظف"
-        ],
-        "fields": [
-          [
-            [
-              "Viewing as",
-              "الدور الحالي"
-            ],
-            [
-              "Employee",
-              "موظف"
-            ],
-            [
-              "Manager",
-              "مدير"
-            ]
-          ],
-          [
-            [
-              "Request status",
-              "حالة الطلب"
-            ],
-            [
-              "Pending review",
-              "بانتظار المراجعة"
-            ]
-          ],
-          [
-            [
-              "Available actions",
-              "المتاح"
-            ],
-            [
-              "View status",
-              "متابعة الحالة"
-            ],
-            [
-              "Approve or return",
-              "الموافقة أو الإرجاع"
-            ]
-          ]
-        ],
-        "notes": [
-          [
-            "The employee can follow the request. Switch roles to see what the manager can do.",
-            "الموظف يقدر يتابع طلبه. غيّر الدور وشوف صلاحيات المدير."
-          ],
-          [
-            "The manager can review the same request and make a decision.",
-            "المدير يقدر يراجع نفس الطلب وياخد قرار."
-          ]
+        [
+          "Role, organization and branch permissions across the dashboard and APIs.",
+          "صلاحيات حسب الدور والمؤسسة والفرع في لوحة التحكم وواجهات البرمجة."
         ]
-      }
+      ],
+      "url": "https://duam-ai.com/"
     },
     {
       "id": "wakp",
@@ -410,70 +364,25 @@ window.PORTFOLIO = {
         "The portal should explain a pending enrollment so the student knows why the lesson is still locked.",
         "توضيح حالة التسجيل بيساعد الطالب يفهم سبب عدم إتاحة المحاضرة."
       ],
-      "demo": {
-        "heading": [
-          "Course enrollment",
-          "الالتحاق بكورس"
+      "overview": [
+        "An education platform for managing learners, enrollment and online learning alongside administrative operations.",
+        "منصة تعليمية لإدارة الطلاب والقبول والتعلّم الإلكتروني والعمليات الإدارية."
+      ],
+      "features": [
+        [
+          "Student and parent accounts, enrollment reviews and course access.",
+          "حسابات الطلاب وأولياء الأمور ومراجعة التسجيل والوصول للكورسات."
         ],
-        "action": [
-          "Approve enrollment",
-          "وافق على الطلب"
+        [
+          "Courses, lectures, exams, attendance, results and reports.",
+          "الكورسات والمحاضرات والامتحانات والحضور والنتائج والتقارير."
         ],
-        "reset": [
-          "Reset example",
-          "ابدأ من الأول"
-        ],
-        "fields": [
-          [
-            [
-              "Account",
-              "الحساب"
-            ],
-            [
-              "Active",
-              "مفعّل"
-            ]
-          ],
-          [
-            [
-              "Enrollment",
-              "طلب الالتحاق"
-            ],
-            [
-              "Under review",
-              "قيد المراجعة"
-            ],
-            [
-              "Approved",
-              "مقبول"
-            ]
-          ],
-          [
-            [
-              "First lesson",
-              "أول محاضرة"
-            ],
-            [
-              "Locked",
-              "مغلقة"
-            ],
-            [
-              "Available",
-              "متاحة"
-            ]
-          ]
-        ],
-        "notes": [
-          [
-            "Try approving the enrollment to see what changes for the student.",
-            "جرّب توافق على الطلب وشوف إيه اللي هيتغيّر للطالب."
-          ],
-          [
-            "The student can open the lesson with their existing account.",
-            "الطالب دلوقتي يقدر يفتح المحاضرة من نفس الحساب."
-          ]
+        [
+          "Subscriptions, online payments, meeting integrations and data imports.",
+          "الاشتراكات والدفع الإلكتروني وربط الاجتماعات واستيراد البيانات."
         ]
-      }
+      ],
+      "url": "https://app.wakp.net/"
     },
     {
       "id": "alemran",
@@ -647,66 +556,25 @@ window.PORTFOLIO = {
         "Separate requests let the dealer retry only the part that failed.",
         "فصل الاستعلامين بيسمح للموزّع يعيد الجزء اللي فشل بس."
       ],
-      "demo": {
-        "heading": [
-          "Product inquiry",
-          "استعلام عن منتج"
+      "overview": [
+        "An e-commerce platform connecting a public storefront, dealer portal and administration with ERP-backed product data.",
+        "منصة تجارة إلكترونية بتربط المتجر وبوابة الموزّعين ولوحة الإدارة ببيانات المنتجات في نظام ERP."
+      ],
+      "features": [
+        [
+          "Product browsing, search, filters and dealer-specific product access.",
+          "تصفّح المنتجات والبحث والفلاتر وإتاحة المنتجات حسب صلاحيات الموزّع."
         ],
-        "action": [
-          "Retry stock check",
-          "أعد فحص المخزون"
+        [
+          "Price and stock inquiries using Oracle and local catalog data.",
+          "استعلامات السعر والمخزون من Oracle والكتالوج المحلي."
         ],
-        "reset": [
-          "Reset example",
-          "ابدأ من الأول"
-        ],
-        "fields": [
-          [
-            [
-              "Product",
-              "المنتج"
-            ],
-            [
-              "Ceramic tile",
-              "بلاطة سيراميك"
-            ]
-          ],
-          [
-            [
-              "Price",
-              "السعر"
-            ],
-            [
-              "Visible",
-              "ظاهر"
-            ]
-          ],
-          [
-            [
-              "Stock check",
-              "فحص المخزون"
-            ],
-            [
-              "Couldn’t load",
-              "تعذّر التحميل"
-            ],
-            [
-              "In stock",
-              "متوفر"
-            ]
-          ]
-        ],
-        "notes": [
-          [
-            "Retry the stock check and keep an eye on the price.",
-            "جرّب تستعلم تاني عن المخزون وراقب خانة السعر."
-          ],
-          [
-            "Stock is available. The price stayed visible throughout.",
-            "المنتج متوفر، والسعر فضل ظاهر طول الوقت."
-          ]
+        [
+          "Cart validation, checkout, payments and catalog administration.",
+          "التحقق من السلة وإتمام الشراء والدفع وإدارة الكتالوج."
         ]
-      }
+      ],
+      "url": "https://alemran.net/"
     },
     {
       "id": "elomda",
@@ -880,70 +748,25 @@ window.PORTFOLIO = {
         "The customer needs a clear confirmation. The kitchen needs the items and their preparation status.",
         "العميل محتاج تأكيد واضح، والمطبخ محتاج الأصناف وحالة التحضير."
       ],
-      "demo": {
-        "heading": [
-          "Kitchen ticket",
-          "تذكرة المطبخ"
+      "overview": [
+        "A restaurant platform connecting customer ordering with cashier, kitchen and inventory operations.",
+        "نظام مطاعم بيربط طلبات العملاء بالكاشير والمطبخ والمخزون."
+      ],
+      "features": [
+        [
+          "Menus, customer accounts, cart, checkout and reservations.",
+          "المنيو وحسابات العملاء والسلة وإتمام الطلب والحجوزات."
         ],
-        "action": [
-          "Confirm sample order",
-          "أكّد الطلب التجريبي"
+        [
+          "Point of sale, kitchen order displays and order management.",
+          "نقاط البيع وشاشات طلبات المطبخ وإدارة الطلبات."
         ],
-        "reset": [
-          "Reset example",
-          "ابدأ من الأول"
-        ],
-        "fields": [
-          [
-            [
-              "Meal",
-              "الوجبة"
-            ],
-            [
-              "Grilled chicken",
-              "دجاج مشوي"
-            ]
-          ],
-          [
-            [
-              "Customer view",
-              "عند العميل"
-            ],
-            [
-              "In cart",
-              "في السلة"
-            ],
-            [
-              "Order confirmed",
-              "تم تأكيد الطلب"
-            ]
-          ],
-          [
-            [
-              "Kitchen view",
-              "في المطبخ"
-            ],
-            [
-              "No ticket yet",
-              "مفيش تذكرة"
-            ],
-            [
-              "Ready to prepare",
-              "جاهز للتحضير"
-            ]
-          ]
-        ],
-        "notes": [
-          [
-            "Confirm the order to see both views change.",
-            "أكّد الطلب وشوف اللي هيظهر للعميل والمطبخ."
-          ],
-          [
-            "The customer sees a confirmation and the kitchen sees a new ticket.",
-            "العميل شاف تأكيد الطلب، وظهرت تذكرة جديدة للمطبخ."
-          ]
+        [
+          "Stock tracking, payment settings, shifts and operational reports.",
+          "متابعة المخزون وإعدادات الدفع والورديات وتقارير التشغيل."
         ]
-      }
+      ],
+      "url": "https://elomda.xyz/"
     }
   ],
   "other": [
@@ -961,7 +784,22 @@ window.PORTFOLIO = {
         "Access control",
         "Exports",
         "Validation"
-      ]
+      ],
+      "overview": [
+        "A platform for organizing candidate records, project assignments and operational follow-up.",
+        "منصة لتنظيم ملفات المرشحين وتوزيعهم على المشاريع ومتابعة التشغيل."
+      ],
+      "features": [
+        [
+          "Candidate records, project lists, filters, tags and assignments.",
+          "ملفات المرشحين وقوائم المشاريع والفلاتر والوسوم والتكليفات."
+        ],
+        [
+          "Branch and user permissions, notifications, exports and archiving.",
+          "صلاحيات الفروع والمستخدمين والإشعارات والتصدير والأرشفة."
+        ]
+      ],
+      "url": "https://staff.safe-zonesa.com/"
     },
     {
       "name": "DietGo",
@@ -977,6 +815,20 @@ window.PORTFOLIO = {
         "Business logic",
         "POS",
         "Pricing"
+      ],
+      "overview": [
+        "A food operations platform for meals, package sales and point-of-sale management.",
+        "نظام لتشغيل نشاط الأغذية وإدارة الوجبات وبيع الباقات ونقاط البيع."
+      ],
+      "features": [
+        [
+          "Meals, extras, pricing, offers and package sales.",
+          "الوجبات والإضافات والتسعير والعروض وبيع الباقات."
+        ],
+        [
+          "Customers, orders, receipts, cashier shifts and inventory tools.",
+          "العملاء والطلبات والإيصالات وورديات الكاشير وأدوات المخزون."
+        ]
       ]
     },
     {
@@ -993,6 +845,20 @@ window.PORTFOLIO = {
         "Webhooks",
         "Queues",
         "Integrations"
+      ],
+      "overview": [
+        "A customer-support application that brings social messages and product information into one workflow.",
+        "تطبيق لخدمة العملاء بيجمع رسائل التواصل الاجتماعي ومعلومات المنتجات في مسار واحد."
+      ],
+      "features": [
+        [
+          "Incoming Meta messages, customer history and queued replies.",
+          "استقبال رسائل Meta وسجل العميل والردود عبر الطوابير."
+        ],
+        [
+          "Product information retrieval, local AI assistance and human handoff.",
+          "جلب معلومات المنتجات ومساعدة بالذكاء الاصطناعي المحلي وتحويل المحادثة لموظف."
+        ]
       ]
     },
     {
@@ -1012,6 +878,24 @@ window.PORTFOLIO = {
         "Form validation",
         "GitHub Actions",
         "cPanel"
+      ],
+      "overview": [
+        "A business application for sales invoices, customer and supplier accounts, payments and reporting.",
+        "نظام لإدارة فواتير البيع وحسابات العملاء والموردين والتحصيل والتقارير."
+      ],
+      "features": [
+        [
+          "Products, invoices, invoice printing and barcode labels.",
+          "المنتجات والفواتير وطباعتها وملصقات الباركود."
+        ],
+        [
+          "Customer debts, payments, account statements and a customer portal.",
+          "مديونيات العملاء والتحصيل وكشوف الحساب وبوابة العميل."
+        ],
+        [
+          "Suppliers, expenses, business reports, user roles and Arabic interfaces.",
+          "الموردين والمصروفات وتقارير الأعمال وصلاحيات المستخدمين والواجهات العربية."
+        ]
       ]
     }
   ]
