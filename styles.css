@@ -513,3 +513,10 @@ body{background:radial-gradient(ellipse at 85% 8%,#536b8720,transparent 44%),lin
 @media(max-width:640px){.live-scene{opacity:.6}.cover:before{inset:0}.work-card:before{animation-duration:12s}}
 @media(prefers-reduced-motion:reduce){.cover:before,.work-card:before,.tool-group:before,.cover-role,.contact-actions .email-link{animation:none}.contact-actions .email-link{background:none;color:#d0dce9}.work-card:active{transform:none}}
 .mast{overflow:clip}
+@media(max-width:640px){
+ .cover-intro{position:relative;z-index:1}
+ .cover #hero-heading{font-size:clamp(25px,8.7cqw,48px);max-width:48%;width:48%;line-height:1.12;letter-spacing:-.055em;overflow:visible;overflow-wrap:normal;word-break:normal}
+ body[dir=rtl] .cover #hero-heading{font-size:clamp(27px,9.2cqw,50px);max-width:46%;width:46%;line-height:1.35;letter-spacing:0}
+ .cover-picture{width:54%}
+ .cover-role{font-size:clamp(12px,3.8cqw,20px)}
+}
