@@ -223,6 +223,7 @@ window.PORTFOLIO = {
         ]
       ],
       "stack": [
+        "React",
         "PHP",
         "Laravel",
         "JavaScript",
@@ -382,7 +383,8 @@ window.PORTFOLIO = {
           "الاشتراكات والدفع الإلكتروني وربط الاجتماعات واستيراد البيانات."
         ]
       ],
-      "url": "https://app.wakp.net/"
+      "url": "https://wakp.net/",
+      "platform": "https://app.wakp.net/"
     },
     {
       "id": "alemran",
