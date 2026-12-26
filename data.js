@@ -771,12 +771,12 @@ window.PORTFOLIO = {
       ],
       "url": "https://elomda.xyz/",
       "dashboard": "https://admin.elomda.xyz/login"
-    },
+    }
+  ],
+  "other": [
     {
-      "id": "crm",
-      "label": "CRM",
-      "arLabel": "CRM",
-      "kind": [
+      "name": "CRM",
+      "title": [
         "Customer relations & clinic operations",
         "إدارة العملاء وتشغيل العيادات"
       ],
@@ -802,7 +802,7 @@ window.PORTFOLIO = {
           "حضور الموظفين والاستراحات والإجازات وتقارير الرواتب والصلاحيات حسب الدور."
         ]
       ],
-      "stack": [
+      "tags": [
         "PHP",
         "Laravel",
         "Blade",
@@ -813,10 +813,8 @@ window.PORTFOLIO = {
       "fromScratch": true
     },
     {
-      "id": "kingbar",
-      "label": "King Bar",
-      "arLabel": "King Bar",
-      "kind": [
+      "name": "King Bar",
+      "title": [
         "Sales, inventory & order management",
         "إدارة المبيعات والمخزون والطلبات"
       ],
@@ -842,7 +840,7 @@ window.PORTFOLIO = {
           "متابعة العملاء وتذكيرات إعادة الشراء وحضور البائعين وتقارير الرواتب ودفاتر الحسابات."
         ]
       ],
-      "stack": [
+      "tags": [
         "PHP",
         "Laravel",
         "REST APIs",
@@ -851,9 +849,7 @@ window.PORTFOLIO = {
         "Accounting"
       ],
       "fromScratch": true
-    }
-  ],
-  "other": [
+    },
     {
       "name": "SafeZone",
       "title": [
