@@ -864,8 +864,8 @@ window.PORTFOLIO = {
     {
       "name": "Gaml",
       "title": [
-        "Arabic sign-in & deployment",
-        "تسجيل الدخول بالعربي وتجهيز النشر"
+        "Invoicing & business accounts",
+        "الفواتير وحسابات النشاط التجاري"
       ],
       "text": [
         "I contributed to Gaml’s Laravel application across sign-in screens, Arabic localization and deployment. I built an Arabic login view and updated the customer portal’s sign-in interface, then removed unused view code. I refined Arabic validation messages and field labels so login errors were clearer to users. I also updated the GitHub Actions workflow for deployment to cPanel, adding SSH key validation and decoding and improving its setup. Further fixes covered the PWA settings migration’s offline-message field and Arabic pagination text.",

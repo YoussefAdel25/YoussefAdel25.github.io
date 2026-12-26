@@ -7,11 +7,11 @@
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const labels={
     accessibilitySkip:['Skip to content','انتقل للمحتوى'],name:['Youssef Adel','يوسف عادل'],navWork:['Projects','المشاريع'],navApproach:['More work','مشاريع أخرى'],navToolkit:['Skills','المهارات'],navContact:['Contact me ↗','تواصل معي ↖'],language:['العربية','English'],
-    locationLabel:['Sheikh Zayed, Giza, Egypt','الشيخ زايد، الجيزة، مصر'],jobTitle:['Software Developer','مطوّر برمجيات'],heroFoot:['Frontend · Backend · Data · Integrations','واجهات · أنظمة خلفية · بيانات · ربط الخدمات'],explore:['See projects','شوف المشاريع'],cv:['Download CV','تحميل السيرة الذاتية'],
+    locationLabel:['Sheikh Zayed, Giza, Egypt','الشيخ زايد، الجيزة، مصر'],jobTitle:['Software Developer','مطوّر برمجيات'],heroStatement:['I build interfaces. And the systems behind them.','أبني الواجهات والأنظمة اللي بتشغّلها.'],heroFoot:['Frontend · Backend · Data · Integrations','واجهات · أنظمة خلفية · بيانات · ربط الخدمات'],explore:['See projects','شوف المشاريع'],cv:['Download CV','تحميل السيرة الذاتية'],
     workTitle:['Selected projects','مشاريع مختارة'],workIntro:['What each platform does and the features it offers.','كل نظام بيعمل إيه وأهم الخصائص اللي بيقدمها.'],
     contribution:['What I worked on','دوري في المشروع'],example:['Interactive example','مثال تفاعلي'],exampleHint:['Sample data only','بيانات تجريبية'],technical:['Explore features and workflow','تفاصيل الخصائص وخطوات الاستخدام'],
     systemMap:['Features','الخصائص'],workflow:['Walkthrough','الخطوات'],diagramLabel:['Illustration','رسم توضيحي'],moduleHint:['Choose a feature to read more.','اختار خاصية عشان تعرف تفاصيلها.'],previous:['Previous','السابق'],next:['Next','التالي'],stepOf:['of','من'],care:['Why it matters','ليه ده مهم؟'],
-    otherTitle:['Other projects','مشاريع تانية'],otherIntro:['Open a project for a quick look at my contribution.','افتح أي مشروع عشان تعرف اشتغلت فيه على إيه.'],
+    otherTitle:['Other projects','مشاريع تانية'],otherIntro:['More platforms, workflows and business applications.','منصات وتدفّقات عمل وتطبيقات في مجالات مختلفة.'],
     toolkitTitle:['Technical skills','المهارات التقنية'],toolkitText:['I work across the frontend, backend and database. I’m also open to the tools a new project calls for.','بشتغل على الواجهات والخوادم وقواعد البيانات، ومستعد أتعلم الأدوات اللي يحتاجها مشروعك.'],
     backend:['Backend & APIs','الخوادم وواجهات البرمجة'],frontend:['Frontend','واجهات المستخدم'],data:['Databases & testing','قواعد البيانات والاختبارات'],
     contactEyebrow:['Get in touch','تواصل معي'],contactTitle:['Let’s talk.','نتكلّم؟'],contactText:['I’m open to new projects and software development roles in Egypt and abroad. Send me your idea or a role description.','متاح لمشاريع جديدة وفرص تطوير برمجيات داخل مصر وخارجها. ابعت لي فكرتك أو تفاصيل الوظيفة.'],
@@ -24,12 +24,17 @@
   const t=k=>copy[lang][k],v=a=>a[lang==='ar'?1:0],project=()=>data.projects.find(p=>p.id===current);
   function translate(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.dir=document.documentElement.dir;$$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));$$('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));$('#language').setAttribute('aria-label',lang==='en'?'Switch to Arabic':'Switch to English');$('#language').lang=lang==='en'?'ar':'en';for(const [sel,en,ar] of [['nav','Main navigation','القائمة الرئيسية'],['.brand','Youssef Adel, home','يوسف عادل، الصفحة الرئيسية']])$(sel).setAttribute('aria-label',lang==='ar'?ar:en);document.title=lang==='en'?'Youssef Adel — Software Developer':'يوسف عادل — مطوّر برمجيات'}
   function renderLists(){
-    $('#project-tabs').innerHTML=data.projects.map(p=>'<article class="work-card"><div class="work-top">'+icon(({duam:'shield',wakp:'book',alemran:'box',elomda:'cart'})[p.id])+'<span>'+esc(v(p.kind))+'</span></div><h3>'+(p.url?'<a class="card-link" href="'+p.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc((lang==='ar'?p.arLabel:p.label)+' — '+v(['Visit website, opens in a new tab','زيارة الموقع، يفتح في نافذة جديدة']))+'">'+esc(lang==='ar'?p.arLabel:p.label)+'<span class="card-arrow" aria-hidden="true">↗</span></a>':esc(lang==='ar'?p.arLabel:p.label))+'</h3><p>'+esc(v(p.overview))+'</p><ul>'+p.features.map(x=>'<li>'+esc(v(x))+'</li>').join('')+'</ul>'+'<div class="stack">'+p.stack.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div></article>').join('');
+    $('#project-tabs').innerHTML=data.projects.map(p=>'<article class="work-card '+(p.id==='duam'?'featured-work':'')+'"><div class="project-preview"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>'+new URL(p.url).hostname+'</span></div><div class="preview-window"><img src="'+p.id+'-public.jpg" width="1400" height="920" loading="lazy" alt="'+esc((lang==='ar'?p.arLabel:p.label)+' — '+v(['Public website preview','معاينة الموقع العام']))+'"></div><span class="preview-label">'+v(['Explore website ↗','استكشف الموقع ↖'])+'</span></div><div class="project-copy"><div class="work-top">'+icon(({duam:'shield',wakp:'book',alemran:'box',elomda:'cart'})[p.id])+'<span>'+esc(v(p.kind))+'</span></div><h3>'+(p.url?'<a class="card-link" href="'+p.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc((lang==='ar'?p.arLabel:p.label)+' — '+v(['Visit website, opens in a new tab','زيارة الموقع، يفتح في نافذة جديدة']))+'">'+esc(lang==='ar'?p.arLabel:p.label)+'<span class="card-arrow" aria-hidden="true">↗</span></a>':esc(lang==='ar'?p.arLabel:p.label))+'</h3><p>'+esc(v(p.overview))+'</p><ul>'+p.features.map(x=>'<li>'+esc(v(x))+'</li>').join('')+'</ul>'+'<div class="stack">'+p.stack.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div></div></article>').join('');
     $('#other-projects').innerHTML=data.other.map(p=>`<details><summary><span class="project-name">${esc(p.name)}</span><span class="project-scope">${esc(v(p.title))}</span><span class="plus" aria-hidden="true">+</span></summary><div class="directory-details"><p>${esc(v(p.overview))}</p><ul>${p.features.map(x=>`<li>${esc(v(x))}</li>`).join("")}</ul>${p.url?`<a class="project-visit" href="${p.url}" target="_blank" rel="noopener noreferrer">${v(["Visit website ↗","زيارة الموقع ↖"])}</a>`:""}<div class="stack">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div></details>`).join('');
   }
   function render(){translate();renderLists()}
   $('#language').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('ya-portfolio-language',lang)}catch{}render();enhanceMotion();updateProgress()});
   let copyTimer;$('#copy-email').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ayoussef843@gmail.com');$('#copy-email').textContent=t('copied');clearTimeout(copyTimer);copyTimer=setTimeout(()=>$('#copy-email').textContent=t('copyEmail'),2400)}catch{$('#copy-email').textContent=t('copyFailed');location.href='mailto:ayoussef843@gmail.com'}});
+  $$('.tool-group').forEach((group,i)=>{
+    const text=group.querySelector('p'),tools=text.textContent.split(' · ');
+    text.innerHTML=tools.map(tool=>'<span class="skill-chip">'+esc(tool)+'</span>').join('');
+    group.insertAdjacentHTML('afterbegin','<span class="skill-symbol" aria-hidden="true">'+icon(['code','layers','data'][i])+'</span>');
+  });
   render();
   const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
   let revealObserver;
@@ -40,8 +45,13 @@
       for(const entry of entries){
         if(!entry.isIntersecting)continue;
         entry.target.animate(
-          [{opacity:0,transform:'translateY(40px) scale(.97)'},{opacity:1,transform:'translateY(0)'}],
-          {duration:850,delay:Number(entry.target.dataset.stagger||0),easing:'cubic-bezier(.2,.75,.3,1)'});
+          [{opacity:.15,transform:'translateY(48px)'},{opacity:1,transform:'translateY(0)'}],
+          {duration:850,delay:Number(entry.target.dataset.stagger||0),easing:'cubic-bezier(.16,1,.3,1)'});
+        if(entry.target.classList.contains('work-card')){
+          entry.target.querySelectorAll('.project-copy>*,.project-preview').forEach((child,i)=>child.animate(
+            [{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],
+            {duration:700,delay:90+i*65,easing:'cubic-bezier(.16,1,.3,1)'}));
+        }
         revealObserver.unobserve(entry.target);
       }
     },{threshold:.06});
@@ -60,6 +70,8 @@
     const card=e.target.closest('.work-card');
     if(!card)return;
     const r=card.getBoundingClientRect();
+    card.style.setProperty('--preview-x',(((e.clientX-r.left)/r.width-.5)*12)+'px');
+    card.style.setProperty('--preview-y',(((e.clientY-r.top)/r.height-.5)*9)+'px');
     card.style.setProperty('--tilt-x',((.5-(e.clientY-r.top)/r.height)*4)+'deg');
     card.style.setProperty('--tilt-y',(((e.clientX-r.left)/r.width-.5)*4)+'deg');
     card.style.setProperty('--spot-x',(e.clientX-r.left)+'px');
@@ -67,7 +79,9 @@
   },{passive:true});
   document.addEventListener('pointerout',e=>{
     const card=e.target.closest('.work-card');
-    if(card&&!card.contains(e.relatedTarget)){card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')}
+    if(card&&!(e.relatedTarget instanceof Node&&card.contains(e.relatedTarget))){
+      for(const [key,value] of [['--preview-x','0px'],['--preview-y','0px'],['--tilt-x','0deg'],['--tilt-y','0deg']])card.style.setProperty(key,value);
+    }
   });
   const atmosphere=document.createElement('div');atmosphere.className='ambient';atmosphere.setAttribute('aria-hidden','true');atmosphere.innerHTML='<i></i><i></i>';document.body.prepend(atmosphere);
   const progress=document.createElement('div');
@@ -77,6 +91,10 @@
     const max=document.documentElement.scrollHeight-innerHeight;
     progress.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
     document.querySelector('.header').classList.toggle('scrolled',scrollY>24);
+    if(!motionPreference.matches && matchMedia('(min-width: 900px)').matches){
+      const art=$('.featured-work .project-preview');
+      if(art){const r=art.getBoundingClientRect();art.style.setProperty('--scroll-shift',Math.max(-14,Math.min(14,(innerHeight*.5-r.top-r.height*.5)*.04))+'px')}
+    }
     scrolling=false;
   }
   addEventListener('scroll',()=>{if(!scrolling){scrolling=true;requestAnimationFrame(updateProgress)}},{passive:true});
