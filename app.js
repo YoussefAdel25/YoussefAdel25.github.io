@@ -24,15 +24,60 @@
   const t=k=>copy[lang][k],v=a=>a[lang==='ar'?1:0],project=()=>data.projects.find(p=>p.id===current);
   function translate(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.dir=document.documentElement.dir;$$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));$$('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));$('#language').setAttribute('aria-label',lang==='en'?'Switch to Arabic':'Switch to English');$('#language').lang=lang==='en'?'ar':'en';for(const [sel,en,ar] of [['nav','Main navigation','القائمة الرئيسية'],['.brand','Youssef Adel, home','يوسف عادل، الصفحة الرئيسية']])$(sel).setAttribute('aria-label',lang==='ar'?ar:en);document.title=lang==='en'?'Youssef Adel — Software Developer':'يوسف عادل — مطوّر برمجيات'}
   function renderLists(){
-    $('#project-tabs').innerHTML=data.projects.map(p=>'<article class="work-card"><div class="work-top">'+icon(({duam:'shield',wakp:'book',alemran:'box',elomda:'cart'})[p.id])+'<span>'+esc(v(p.kind))+'</span></div><h3>'+esc(lang==='ar'?p.arLabel:p.label)+'</h3><p>'+esc(v(p.overview))+'</p><ul>'+p.features.map(x=>'<li>'+esc(v(x))+'</li>').join('')+'</ul><div class="my-role"><strong>'+v(['My contribution','دوري في المشروع'])+'</strong><p>'+esc(v(p.role))+'</p></div>'+(p.url?'<a class="project-visit" href="'+p.url+'" target="_blank" rel="noopener noreferrer">'+v(['Visit website ↗','زيارة الموقع ↖'])+'</a>':'')+'<div class="stack">'+p.stack.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div></article>').join('');
+    $('#project-tabs').innerHTML=data.projects.map(p=>'<article class="work-card"><div class="work-top">'+icon(({duam:'shield',wakp:'book',alemran:'box',elomda:'cart'})[p.id])+'<span>'+esc(v(p.kind))+'</span></div><h3>'+(p.url?'<a class="card-link" href="'+p.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc((lang==='ar'?p.arLabel:p.label)+' — '+v(['Visit website, opens in a new tab','زيارة الموقع، يفتح في نافذة جديدة']))+'">'+esc(lang==='ar'?p.arLabel:p.label)+'<span class="card-arrow" aria-hidden="true">↗</span></a>':esc(lang==='ar'?p.arLabel:p.label))+'</h3><p>'+esc(v(p.overview))+'</p><ul>'+p.features.map(x=>'<li>'+esc(v(x))+'</li>').join('')+'</ul><div class="my-role"><strong>'+v(['My contribution','دوري في المشروع'])+'</strong><p>'+esc(v(p.role))+'</p></div>'+'<div class="stack">'+p.stack.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div></article>').join('');
     $('#other-projects').innerHTML=data.other.map(p=>`<details><summary><span class="project-name">${esc(p.name)}</span><span class="project-scope">${esc(v(p.title))}</span><span class="plus" aria-hidden="true">+</span></summary><div class="directory-details"><p>${esc(v(p.overview))}</p><ul>${p.features.map(x=>`<li>${esc(v(x))}</li>`).join("")}</ul><div class="my-role"><strong>${v(["My contribution","دوري في المشروع"])}</strong><p>${esc(v(p.text))}</p></div>${p.url?`<a class="project-visit" href="${p.url}" target="_blank" rel="noopener noreferrer">${v(["Visit website ↗","زيارة الموقع ↖"])}</a>`:""}<div class="stack">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div></details>`).join('');
   }
   function render(){translate();renderLists()}
-  $('#language').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('ya-portfolio-language',lang)}catch{}render()});
+  $('#language').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('ya-portfolio-language',lang)}catch{}render();enhanceMotion();updateProgress()});
   let copyTimer;$('#copy-email').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ayoussef843@gmail.com');$('#copy-email').textContent=t('copied');clearTimeout(copyTimer);copyTimer=setTimeout(()=>$('#copy-email').textContent=t('copyEmail'),2400)}catch{$('#copy-email').textContent=t('copyFailed');location.href='mailto:ayoussef843@gmail.com'}});
   render();
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.animate([{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'translateY(0)'}],{duration:650,easing:'ease-out'});observer.unobserve(e.target)}}),{threshold:.08});
-    $$('.work-card,.toolkit,.directory,.contact-top').forEach(el=>observer.observe(el));
+  const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+  let revealObserver;
+  function enhanceMotion(){
+    if(motionPreference.matches)return;
+    if(revealObserver)revealObserver.disconnect();
+    revealObserver=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(!entry.isIntersecting)continue;
+        entry.target.animate(
+          [{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],
+          {duration:620,delay:Number(entry.target.dataset.stagger||0),easing:'cubic-bezier(.2,.75,.3,1)'});
+        revealObserver.unobserve(entry.target);
+      }
+    },{threshold:.06});
+    $$('.work-card,.toolkit,.directory details,.section-heading,.contact-top').forEach((el,i)=>{
+      el.dataset.stagger=el.classList.contains('work-card')?String((i%2)*70):'0';
+      revealObserver.observe(el);
+    });
+    $$('.directory details').forEach(el=>el.addEventListener('toggle',()=>{
+      if(el.open&&!motionPreference.matches)el.querySelector('.directory-details').animate(
+        [{opacity:0,transform:'translateY(-5px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:260,easing:'ease-out'});
+    }));
   }
+  document.addEventListener('pointermove',e=>{
+    if(motionPreference.matches||e.pointerType!=='mouse')return;
+    const card=e.target.closest('.work-card');
+    if(!card)return;
+    const r=card.getBoundingClientRect();
+    card.style.setProperty('--spot-x',(e.clientX-r.left)+'px');
+    card.style.setProperty('--spot-y',(e.clientY-r.top)+'px');
+  },{passive:true});
+  const progress=document.createElement('div');
+  progress.className='reading-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
+  let scrolling=false;
+  function updateProgress(){
+    const max=document.documentElement.scrollHeight-innerHeight;
+    progress.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
+    document.querySelector('.header').classList.toggle('scrolled',scrollY>24);
+    scrolling=false;
+  }
+  addEventListener('scroll',()=>{if(!scrolling){scrolling=true;requestAnimationFrame(updateProgress)}},{passive:true});
+  addEventListener('resize',updateProgress,{passive:true});
+  motionPreference.addEventListener('change',()=>{
+    if(motionPreference.matches){revealObserver?.disconnect()}
+    else enhanceMotion();
+  });
+  enhanceMotion();updateProgress();
+
 })();

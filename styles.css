@@ -258,3 +258,34 @@ body{background:radial-gradient(ellipse at 90% 5%,#47334b88,transparent 38%),rad
 .project-visit{display:inline-flex;align-self:flex-start;padding:10px 16px;border:1px solid #d2b6fa66;border-radius:7px;color:#f2d0b3;margin-top:18px;font-size:15px}
 .project-visit:hover{background:#ffffff12}
 .directory-details li{color:var(--muted);font-size:16px;line-height:1.7;margin-block:7px}
+
+/* Subtle effects retain the continuous background and static portrait. */
+.reading-progress{position:fixed;inset:0 0 auto;height:2px;background:linear-gradient(90deg,#a9adff,#e4b1cb,#f4c69b);z-index:100;transform:scaleX(0);transform-origin:left;pointer-events:none}
+[dir=rtl] .reading-progress{transform-origin:right}
+.header{transition:background .3s,box-shadow .3s}
+.header.scrolled{background:#111827ed;box-shadow:0 7px 28px #070b171f}
+.work-card{position:relative;isolation:isolate;overflow:hidden;transition:transform .3s cubic-bezier(.2,.75,.3,1),border-color .3s,box-shadow .3s}
+.work-card:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(330px circle at var(--spot-x,50%) var(--spot-y,0),#c6b4ff16,transparent 78%)}
+.work-card:hover:after{opacity:1}
+.work-card:hover{box-shadow:0 16px 40px -23px #08091699}
+.project-visit,.cover .work-link,.nav-contact,.copy-btn{transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+.project-visit:hover,.cover .work-link:hover,.nav-contact:hover{transform:translateY(-2px);box-shadow:0 7px 20px -12px #f4c69b80}
+.project-visit:active,.cover .work-link:active,.nav-contact:active{transform:translateY(0)}
+.header nav a{position:relative;padding-block:7px}
+.header nav a:after{content:"";position:absolute;bottom:0;inset-inline:0;height:1px;background:#e9bf9f;transform:scaleX(0);transform-origin:inherit;transition:transform .25s}
+.header nav a:hover:after,.header nav a:focus-visible:after{transform:scaleX(1)}
+.directory .plus{transition:transform .25s}
+@media(prefers-reduced-motion:no-preference){
+ .cover-intro{animation:cover-enter .8s cubic-bezier(.2,.75,.3,1) both}
+ .cover-details{animation:cover-enter .8s .1s cubic-bezier(.2,.75,.3,1) both}
+ @keyframes cover-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(hover:none){.work-card:hover,.project-visit:hover,.cover .work-link:hover,.nav-contact:hover{transform:none;box-shadow:none}.work-card:after{display:none}}
+@media(prefers-reduced-motion:reduce){.work-card:hover,.project-visit:hover,.cover .work-link:hover,.nav-contact:hover{transform:none}.work-card:after{display:none}}
+.card-link{color:inherit}
+.card-link:after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:2}
+.card-link:focus-visible{outline:none}
+.work-card:focus-within{outline:2px solid #e7c5ff;outline-offset:5px;border-color:#dcc1ff}
+.card-arrow{float:inline-end;font-size:27px;font-weight:400;color:#cfb7ef;transition:transform .25s,color .25s}
+.work-card:hover .card-arrow{transform:translate(3px,-3px);color:#f4c69b}
+@media(prefers-reduced-motion:reduce){.work-card:hover .card-arrow{transform:none}}
