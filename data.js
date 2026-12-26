@@ -1,4 +1,4 @@
-/* Public descriptions and fictional interactive examples. */
+/* Public contribution descriptions. */
 window.PORTFOLIO = {
   "projects": [
     {
@@ -998,17 +998,20 @@ window.PORTFOLIO = {
     {
       "name": "Gaml",
       "title": [
-        "Localized authentication",
-        "تسجيل دخول متعدد اللغات"
+        "Arabic sign-in & deployment",
+        "تسجيل الدخول بالعربي وتجهيز النشر"
       ],
       "text": [
-        "I worked on Arabic sign-in screens, translated form errors and helped prepare the application for deployment.",
-        "اشتغلت على شاشات تسجيل الدخول بالعربي وترجمت رسائل الخطأ وساعدت في تجهيز التطبيق للنشر."
+        "I contributed to Gaml’s Laravel application across sign-in screens, Arabic localization and deployment. I built an Arabic login view and updated the customer portal’s sign-in interface, then removed unused view code. I refined Arabic validation messages and field labels so login errors were clearer to users. I also updated the GitHub Actions workflow for deployment to cPanel, adding SSH key validation and decoding and improving its setup. Further fixes covered the PWA settings migration’s offline-message field and Arabic pagination text.",
+        "ساهمت في تطبيق Gaml المبني بـLaravel، في شاشات تسجيل الدخول والتعريب وتجهيز النشر. بنيت واجهة دخول بالعربي وعدّلت شاشة الدخول في بوابة العملاء، وشلت أجزاء من الواجهة مبقتش مستخدمة. حسّنت رسائل التحقق وأسماء الحقول بالعربي عشان أخطاء تسجيل الدخول تبقى أوضح للمستخدم. كمان عدّلت إعدادات GitHub Actions للنشر على cPanel، وضفت التحقق من مفتاح SSH وفك ترميزه وحسّنت خطوات تجهيزه. وشملت الإصلاحات حقل رسالة انقطاع الاتصال في إعدادات PWA ونصوص التنقل بين الصفحات بالعربي."
       ],
       "tags": [
-        "Localization",
-        "Validation",
-        "Delivery"
+        "Laravel",
+        "Blade",
+        "Arabic localization",
+        "Form validation",
+        "GitHub Actions",
+        "cPanel"
       ]
     }
   ]
