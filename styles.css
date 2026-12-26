@@ -295,3 +295,33 @@ body{background:radial-gradient(ellipse at 90% 5%,#47334b88,transparent 38%),rad
 .work-card:hover{border-color:#ffffff2e;box-shadow:0 15px 38px -24px #08091680}
 .card-link:focus-visible{outline:1px solid #dbbfee;outline-offset:6px;border-radius:3px}
 .card-link{border-radius:3px}
+
+/* Blue palette with readable controls. */
+:root{--bg:#0c172b;--ink:#f2f7ff;--muted:#c6d5e9;--quiet:#a9bfdc;--border:#a5c8ff24;--accent:#94c9ff}
+body{background:radial-gradient(ellipse at 94% 5%,#1b569f55,transparent 39%),radial-gradient(ellipse at 4% 47%,#2475b82b,transparent 45%),linear-gradient(160deg,#0a1425 0%,#112b4b 45%,#10395b 78%,#0b1d34 100%)}
+.header{background:#0a172bb8}
+.header.scrolled{background:#0a172bf0}
+.brand-mark{color:#8ac6ff}
+.nav-contact,.cover .work-link{background:#b7ddff;color:#0a2340}
+.nav-contact:hover,.cover .work-link:hover{background:#d5ecff}
+.cover-role,.cover-loc{color:#abd7ff}
+.cover-loc:before{background:#90c6f5}
+.cover-contact svg{color:#a5d3ff}
+.cover-contact{border-color:#b0d8ff38}
+.work-top,.work-card:nth-child(2) .work-top,.work-card:nth-child(3) .work-top,.work-card:nth-child(4) .work-top{color:#a9d6ff}
+.work-card{background:linear-gradient(135deg,#abd8ff0e,#8fc4ff04);border-color:#b2d6ff24}
+.work-card:hover{border-color:#a0ceff47}
+.work-card:after{background:radial-gradient(330px circle at var(--spot-x,50%) var(--spot-y,0),#78baff1a,transparent 78%)}
+.card-arrow,.directory .plus{color:#a4d2ff}
+.work-card:hover .card-arrow{color:#e3f3ff}
+.card-link:focus-visible{outline-color:#afd8ff}
+.tag{background:#aad5ff08;border-color:#b4d6ff25;color:#d6e8fb}
+.project-visit{color:#c7e7ff;border-color:#91c4f866}
+.email-link{color:#c9e7ff}
+.contact-section{background:linear-gradient(120deg,#51a9ed0c,#77b9ff05)}
+.copy-btn{background:#b9dfff;color:#0b2543;border:1px solid #c6e6ff;border-radius:6px;font:600 14px/1.5 var(--font);padding:12px 20px;min-height:44px}
+.copy-btn:hover{background:#d8eeff;color:#071d38}
+.copy-btn:focus-visible{outline:2px solid #93cdff;outline-offset:4px}
+.reading-progress{background:linear-gradient(90deg,#75acff,#8ed9ff,#bce9ff)}
+.header nav a:after{background:#a3d3ff}
+.cover a:focus-visible{outline-color:#a5d6ff}
