@@ -384,7 +384,7 @@ window.PORTFOLIO = {
         ]
       ],
       "url": "https://wakp.net/",
-      "platform": "https://app.wakp.net/"
+      "dashboard": "https://app.wakp.net/"
     },
     {
       "id": "alemran",
