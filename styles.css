@@ -482,3 +482,7 @@ body{background:radial-gradient(ellipse at 85% 8%,#536b8720,transparent 44%),lin
 @media(max-width:800px){.project-tabs{grid-template-columns:1fr}}
 @media(max-width:640px){.project-copy,.work-card:nth-child(4) .project-copy{padding:23px}.work-card h3{font-size:29px}}
 @media(prefers-reduced-motion:reduce){.cover-lines,.work-card:hover:before,.work-card:hover .card-arrow,.cover-actions .work-link span:last-child{animation:none}.tool-group:hover{transform:none}}
+.dashboard-link{position:relative;z-index:3;align-self:flex-start;display:inline-flex;gap:7px;color:#c7d7eb;font-size:14px;padding:8px 0;margin-bottom:14px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#a8bdd750}
+.dashboard-link:hover{color:#fff;text-decoration-color:currentColor}
+.dashboard-link:focus-visible{outline:1px solid #b8cde6;outline-offset:4px}
+.directory-details .dashboard-link{margin-inline-start:18px;margin-bottom:0}

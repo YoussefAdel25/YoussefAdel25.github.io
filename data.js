@@ -574,7 +574,8 @@ window.PORTFOLIO = {
           "التحقق من السلة وإتمام الشراء والدفع وإدارة الكتالوج."
         ]
       ],
-      "url": "https://alemran.net/"
+      "url": "https://alemran.net/",
+      "dashboard": "https://admin.alemran.net/"
     },
     {
       "id": "elomda",
@@ -766,7 +767,8 @@ window.PORTFOLIO = {
           "متابعة المخزون وإعدادات الدفع والورديات وتقارير التشغيل."
         ]
       ],
-      "url": "https://elomda.xyz/"
+      "url": "https://elomda.xyz/",
+      "dashboard": "https://admin.elomda.xyz/login"
     }
   ],
   "other": [
@@ -830,7 +832,8 @@ window.PORTFOLIO = {
           "العملاء والطلبات والإيصالات وورديات الكاشير وأدوات المخزون."
         ]
       ],
-      "url": "https://dietgo-food.com/"
+      "url": "https://dietgo-food.com/",
+      "dashboard": "https://app.dietgo-food.com/"
     },
     {
       "name": "Al Emran Social Center",
