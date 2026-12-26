@@ -7,7 +7,7 @@
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const labels={
     accessibilitySkip:['Skip to content','انتقل للمحتوى'],name:['Youssef Adel','يوسف عادل'],navWork:['Projects','المشاريع'],navApproach:['More work','مشاريع أخرى'],navToolkit:['Skills','المهارات'],navContact:['Contact me ↗','تواصل معي ↖'],language:['العربية','English'],
-    locationLabel:['Giza, Egypt','الجيزة، مصر'],jobTitle:['Software Developer','مطوّر برمجيات'],heroFoot:['Frontend · Backend · Data · Integrations','واجهات · أنظمة خلفية · بيانات · ربط الخدمات'],explore:['See projects','شوف المشاريع'],cv:['Download CV','تحميل السيرة الذاتية'],
+    locationLabel:['Sheikh Zayed, Giza, Egypt','الشيخ زايد، الجيزة، مصر'],jobTitle:['Software Developer','مطوّر برمجيات'],heroFoot:['Frontend · Backend · Data · Integrations','واجهات · أنظمة خلفية · بيانات · ربط الخدمات'],explore:['See projects','شوف المشاريع'],cv:['Download CV','تحميل السيرة الذاتية'],
     workTitle:['Selected projects','مشاريع مختارة'],workIntro:['What each platform does and the features it offers.','كل نظام بيعمل إيه وأهم الخصائص اللي بيقدمها.'],
     contribution:['What I worked on','دوري في المشروع'],example:['Interactive example','مثال تفاعلي'],exampleHint:['Sample data only','بيانات تجريبية'],technical:['Explore features and workflow','تفاصيل الخصائص وخطوات الاستخدام'],
     systemMap:['Features','الخصائص'],workflow:['Walkthrough','الخطوات'],diagramLabel:['Illustration','رسم توضيحي'],moduleHint:['Choose a feature to read more.','اختار خاصية عشان تعرف تفاصيلها.'],previous:['Previous','السابق'],next:['Next','التالي'],stepOf:['of','من'],care:['Why it matters','ليه ده مهم؟'],

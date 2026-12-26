@@ -325,3 +325,4 @@ body{background:radial-gradient(ellipse at 94% 5%,#1b569f55,transparent 39%),rad
 .reading-progress{background:linear-gradient(90deg,#75acff,#8ed9ff,#bce9ff)}
 .header nav a:after{background:#a3d3ff}
 .cover a:focus-visible{outline-color:#a5d6ff}
+@media(max-width:640px){.cover-loc{font-size:2.35cqw;letter-spacing:.02em;gap:5px}.cover-loc:before{width:10px}[dir=rtl] .cover-loc{font-size:2.6cqw}}
