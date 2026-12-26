@@ -24,7 +24,7 @@
   const t=k=>copy[lang][k],v=a=>a[lang==='ar'?1:0],project=()=>data.projects.find(p=>p.id===current);
   function translate(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.dir=document.documentElement.dir;$$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));$$('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));$('#language').setAttribute('aria-label',lang==='en'?'Switch to Arabic':'Switch to English');$('#language').lang=lang==='en'?'ar':'en';for(const [sel,en,ar] of [['nav','Main navigation','القائمة الرئيسية'],['.brand','Youssef Adel, home','يوسف عادل، الصفحة الرئيسية']])$(sel).setAttribute('aria-label',lang==='ar'?ar:en);document.title=lang==='en'?'Youssef Adel — Software Developer':'يوسف عادل — مطوّر برمجيات'}
   function renderLists(){
-    $('#project-tabs').innerHTML=data.projects.map(p=>'<article class="work-card '+(p.id==='duam'?'featured-work':'')+'"><div class="project-preview"><div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i><span>'+new URL(p.url).hostname+'</span></div><div class="preview-window"><img src="'+p.id+'-public.jpg" width="1400" height="920" loading="lazy" alt="'+esc((lang==='ar'?p.arLabel:p.label)+' — '+v(['Public website preview','معاينة الموقع العام']))+'"></div><span class="preview-label">'+v(['Explore website ↗','استكشف الموقع ↖'])+'</span></div><div class="project-copy"><div class="work-top">'+icon(({duam:'shield',wakp:'book',alemran:'box',elomda:'cart'})[p.id])+'<span>'+esc(v(p.kind))+'</span></div><h3>'+(p.url?'<a class="card-link" href="'+p.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc((lang==='ar'?p.arLabel:p.label)+' — '+v(['Visit website, opens in a new tab','زيارة الموقع، يفتح في نافذة جديدة']))+'">'+esc(lang==='ar'?p.arLabel:p.label)+'<span class="card-arrow" aria-hidden="true">↗</span></a>':esc(lang==='ar'?p.arLabel:p.label))+'</h3><p>'+esc(v(p.overview))+'</p><ul>'+p.features.map(x=>'<li>'+esc(v(x))+'</li>').join('')+'</ul>'+'<div class="stack">'+p.stack.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div></div></article>').join('');
+    $('#project-tabs').innerHTML=data.projects.map(p=>'<article class="work-card"><div class="project-copy"><div class="work-top">'+icon(({duam:'shield',wakp:'book',alemran:'box',elomda:'cart'})[p.id])+'<span>'+esc(v(p.kind))+'</span></div><h3>'+(p.url?'<a class="card-link" href="'+p.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc((lang==='ar'?p.arLabel:p.label)+' — '+v(['Visit website, opens in a new tab','زيارة الموقع، يفتح في نافذة جديدة']))+'">'+esc(lang==='ar'?p.arLabel:p.label)+'<span class="card-arrow" aria-hidden="true">↗</span></a>':esc(lang==='ar'?p.arLabel:p.label))+'</h3><p>'+esc(v(p.overview))+'</p><ul>'+p.features.map(x=>'<li>'+esc(v(x))+'</li>').join('')+'</ul>'+'<div class="stack">'+p.stack.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div></div></article>').join('');
     $('#other-projects').innerHTML=data.other.map(p=>`<details><summary><span class="project-name">${esc(p.name)}</span><span class="project-scope">${esc(v(p.title))}</span><span class="plus" aria-hidden="true">+</span></summary><div class="directory-details"><p>${esc(v(p.overview))}</p><ul>${p.features.map(x=>`<li>${esc(v(x))}</li>`).join("")}</ul>${p.url?`<a class="project-visit" href="${p.url}" target="_blank" rel="noopener noreferrer">${v(["Visit website ↗","زيارة الموقع ↖"])}</a>`:""}<div class="stack">${p.tags.map(x=>`<span class="tag">${esc(x)}</span>`).join('')}</div></div></details>`).join('');
   }
   function render(){translate();renderLists()}
@@ -46,11 +46,11 @@
         if(!entry.isIntersecting)continue;
         entry.target.animate(
           [{opacity:.15,transform:'translateY(48px)'},{opacity:1,transform:'translateY(0)'}],
-          {duration:850,delay:Number(entry.target.dataset.stagger||0),easing:'cubic-bezier(.16,1,.3,1)'});
+          {duration:950,delay:Number(entry.target.dataset.stagger||0),easing:'cubic-bezier(.16,1,.3,1)'});
         if(entry.target.classList.contains('work-card')){
-          entry.target.querySelectorAll('.project-copy>*,.project-preview').forEach((child,i)=>child.animate(
+          entry.target.querySelectorAll('.project-copy>*').forEach((child,i)=>child.animate(
             [{opacity:0,transform:'translateY(20px)'},{opacity:1,transform:'translateY(0)'}],
-            {duration:700,delay:90+i*65,easing:'cubic-bezier(.16,1,.3,1)'}));
+            {duration:700,delay:60+i*90,easing:'cubic-bezier(.16,1,.3,1)'}));
         }
         revealObserver.unobserve(entry.target);
       }
@@ -92,7 +92,7 @@
     progress.style.transform='scaleX('+(max>0?Math.min(1,scrollY/max):0)+')';
     document.querySelector('.header').classList.toggle('scrolled',scrollY>24);
     if(!motionPreference.matches && matchMedia('(min-width: 900px)').matches){
-      const art=$('.featured-work .project-preview');
+      const art=$('.cover-lines');
       if(art){const r=art.getBoundingClientRect();art.style.setProperty('--scroll-shift',Math.max(-14,Math.min(14,(innerHeight*.5-r.top-r.height*.5)*.04))+'px')}
     }
     scrolling=false;

@@ -456,3 +456,29 @@ body{background:radial-gradient(ellipse at 85% 8%,#536b8720,transparent 44%),lin
  .preview-window img{transition:none}
  .featured-work .preview-window,.featured-work .browser-bar{transform:none}
 }
+
+/* Text-only projects with coordinated motion */
+.project-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.work-card,.work-card:nth-child(4){display:flex;grid-column:auto;min-height:0}
+.project-copy,.work-card:nth-child(4) .project-copy{padding:32px}
+.work-card h3{font-size:34px}
+.work-card:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(115deg,transparent 25%,#c3d8f00c 45%,transparent 65%);background-size:260% 100%;background-position:100% 0;opacity:0;transition:opacity .35s}
+.work-card:hover:before{opacity:1;animation:card-sweep 1.3s ease-out}
+@keyframes card-sweep{from{background-position:100% 0}to{background-position:-100% 0}}
+.cover-lines{transform:translateY(var(--scroll-shift,0px));stroke-dasharray:900;animation:line-draw 3s ease both}
+@keyframes line-draw{from{stroke-dashoffset:900;opacity:0}to{stroke-dashoffset:0;opacity:.3}}
+.work-card .work-top .icon{filter:drop-shadow(0 0 7px #a4c2e520)}
+.work-card h3{transition:letter-spacing .4s}
+.work-card:hover h3{letter-spacing:-.015em}
+.card-arrow{display:inline-block}
+.work-card:hover .card-arrow{animation:arrow-nudge 1.25s ease-in-out infinite}
+@keyframes arrow-nudge{0%,100%{transform:translate(0,0)}50%{transform:translate(5px,-5px)}}
+.cover-actions .work-link span:last-child{animation:down-cue 2.2s ease-in-out infinite}
+@keyframes down-cue{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.skill-symbol .icon{transition:transform .5s}
+.tool-group:hover .skill-symbol .icon{transform:rotate(-8deg) scale(1.15)}
+.tool-group{transition:background .35s,transform .35s}
+.tool-group:hover{background:#b6c7dc0b;transform:translateY(-4px)}
+@media(max-width:800px){.project-tabs{grid-template-columns:1fr}}
+@media(max-width:640px){.project-copy,.work-card:nth-child(4) .project-copy{padding:23px}.work-card h3{font-size:29px}}
+@media(prefers-reduced-motion:reduce){.cover-lines,.work-card:hover:before,.work-card:hover .card-arrow,.cover-actions .work-link span:last-child{animation:none}.tool-group:hover{transform:none}}
