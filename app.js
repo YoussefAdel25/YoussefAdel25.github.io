@@ -15,7 +15,7 @@
     toolkitTitle:['Technical skills','المهارات التقنية'],toolkitText:['I work across the frontend, backend and database. I’m also open to the tools a new project calls for.','بشتغل على الواجهات والخوادم وقواعد البيانات، ومستعد أتعلم الأدوات اللي يحتاجها مشروعك.'],
     backend:['Backend & APIs','الخوادم وواجهات البرمجة'],frontend:['Frontend','واجهات المستخدم'],data:['Databases & testing','قواعد البيانات والاختبارات'],
     contactEyebrow:['Get in touch','تواصل معي'],contactTitle:['Let’s talk.','نتكلّم؟'],contactText:['I’m open to new projects and software development roles in Egypt and abroad. Send me your idea or a role description.','متاح لمشاريع جديدة وفرص تطوير برمجيات داخل مصر وخارجها. ابعت لي فكرتك أو تفاصيل الوظيفة.'],
-    copyEmail:['Copy email','انسخ البريد'],copied:['Email copied','تم النسخ'],copyFailed:['Open email','افتح البريد'],phone:['+20 100 437 4112','+20 100 437 4112'],footer:['My contributions within team projects.','مساهماتي ضمن مشاريع اشتغلت عليها مع فرق العمل.'],backTop:['Back to top ↑','أعلى الصفحة ↑']
+    copyEmail:['Copy email','انسخ البريد'],copied:['Email copied','تم النسخ'],copyFailed:['Open email','افتح البريد'],phone:['+20 100 437 4112','+20 100 437 4112'],backTop:['Back to top ↑','أعلى الصفحة ↑']
   };
   const copy={en:{},ar:{}};
   for(const [key,pair] of Object.entries(labels)){copy.en[key]=pair[0];copy.ar[key]=pair[1]}
