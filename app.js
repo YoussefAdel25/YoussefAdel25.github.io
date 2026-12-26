@@ -51,18 +51,95 @@
     {title:['Tests should follow the business path.','الاختبارات تتبع مسار العمل.'],text:['I add and maintain tests around important behaviors such as access scopes, approvals, ordering and registration, alongside troubleshooting and regression checks.','أضيف وأصون اختبارات حول سلوكيات مهمة مثل نطاق الوصول والموافقات والطلبات والتسجيل، بجانب تتبع المشاكل وفحوصات التحقق من السلوك.']}
   ];
   let lang='en';try{lang=localStorage.getItem('ya-portfolio-language')==='ar'?'ar':'en'}catch{}
-  let current='duam',moduleIndex=0,step=0,mode='map',heroIndex=2;
+  let current='duam',moduleIndex=0,step=0,mode='map',heroIndex=0;
   const t=k=>copy[lang][k],v=a=>a[lang==='ar'?1:0],project=()=>data.projects.find(p=>p.id===current);
   function translate(){document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';document.body.dir=document.documentElement.dir;$$('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));$$('[data-i18n-html]').forEach(el=>el.innerHTML=t(el.dataset.i18nHtml));$('#language').setAttribute('aria-label',lang==='en'?'Switch to Arabic':'Switch to English');$('#language').lang=lang==='en'?'ar':'en';document.title=lang==='en'?'Youssef Adel — Software Developer':'يوسف عادل — مطوّر برمجيات'}
-  function renderHero(){
-    $('#hero-nodes').innerHTML=heroLayers.map((l,i)=>`<button class="system-node" type="button" data-layer="${i}" aria-pressed="${i===heroIndex}"><span class="node-num">0${i+1}</span>${icon(l.icon)}<span>${esc(v(l.name))}</span></button>`).join('');
-    $('#hero-insight-name').textContent=v(heroLayers[heroIndex].name);$('#hero-insight-text').textContent=v(heroLayers[heroIndex].text);
+  Object.assign(copy.en,{
+    heroA:'Hi, I’m Youssef.',heroB:'I build software.',
+    heroText:'I develop web interfaces, APIs and the systems that connect them. I work on new products and help teams extend the software they already use.',
+    heroFoot:'Frontend · Backend · Data · Integrations',heroFoot2:'Open to new roles and project work',
+    systemTitle:'Inside an order',run:'▶  Play example',stop:'Ⅱ  Pause',resume:'▶  Continue',again:'↻  Replay'
+  });
+  Object.assign(copy.ar,{
+    heroA:'أهلًا، أنا يوسف.',heroB:'أطوّر البرمجيات.',
+    heroText:'أبني واجهات الويب والأنظمة اللي بتشغّلها. أقدر أبدأ معاك من أول شاشة لحد ربطها بالبيانات والخدمات، أو أساعدك تطوّر منتج موجود.',
+    heroFoot:'واجهات · أنظمة خلفية · بيانات · تكاملات',heroFoot2:'متاح لفرص عمل ومشاريع جديدة',
+    systemTitle:'رحلة طلب شراء',run:'شغّل المثال ◀',stop:'إيقاف مؤقت Ⅱ',resume:'متابعة ◀',again:'إعادة ↻'
+  });
+  const order=[
+    ['A buyer reviews the items and total. After one click, the order button shows progress and blocks a second click.','يراجع المشتري المنتجات والإجمالي. عند التأكيد، يظهر له أن الطلب قيد التنفيذ ويتوقف الزر عن استقبال ضغطة ثانية.'],
+    ['The server checks each quantity and delivery address. The form points to any missing field without losing the buyer’s other entries.','يتحقق الخادم من الكميات وعنوان التسليم. توضّح الواجهة أي حقل ناقص وتحتفظ بباقي المدخلات.'],
+    ['The server checks whether this buyer can place orders for the chosen account and branch.','يتأكد الخادم من حق المشتري في إرسال طلبات لهذا الحساب والفرع.'],
+    ['The system checks stock and recalculates the total using current prices before accepting the order.','يتحقق النظام من المخزون ويحسب الإجمالي بالأسعار الحالية قبل قبول الطلب.'],
+    ['The order, line items and stock reservation are saved together. If one step fails, the whole transaction rolls back.','يحفظ النظام الطلب وبنوده وحجز الكميات في معاملة واحدة. لو فشلت خطوة، يتراجع عن المعاملة كلها.'],
+    ['A shipping service receives the confirmed order. Retries use the same reference to avoid duplicate shipments.','تستقبل خدمة الشحن الطلب المؤكد. تستخدم كل محاولة نفس المرجع لمنع تكرار الشحنة.']
+  ];
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const portrait=$('.portrait'), motion=$('#motion');
+  let paused=false, timer=null, status='run';
+  function syncMotion(){
+    portrait.classList.toggle('paused',paused);
+    const label=paused?v(['Play portrait motion','تشغيل حركة الصورة']):v(['Pause portrait motion','إيقاف حركة الصورة']);
+    motion.title=label;
+    motion.setAttribute('aria-label',label);
+    motion.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+(paused?'M6 3 21 12 6 21Z':'M5 4h5v16H5zm9 0h5v16h-5z')+'"/></svg>';
   }
+  function positionPortrait(x,y){
+    portrait.style.setProperty('--x',x);
+    portrait.style.setProperty('--y',y);
+  }
+  motion.onclick=()=>{paused=!paused;syncMotion();positionPortrait(0,0)};
+  portrait.addEventListener('pointermove',e=>{
+    if(paused||reduced.matches||e.pointerType==='touch')return;
+    const box=portrait.getBoundingClientRect();
+    positionPortrait((e.clientX-box.left)*2/box.width-1,(e.clientY-box.top)*2/box.height-1)
+  });
+  portrait.addEventListener('pointerleave',()=>positionPortrait(0,0));
+  const animateIn=el=>{
+    if(el&&el.animate&&!reduced.matches)el.animate([{opacity:.3,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:350,easing:'ease-out'})
+  };
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
+      if(e.isIntersecting){animateIn(e.target);observer.unobserve(e.target)}
+    }),{threshold:.07});
+    $$('.section-heading,.hero-system,.thinking,.toolkit,.contact-top').forEach(el=>observer.observe(el));
+  }
+  $('#plates').innerHTML=heroLayers.map((layer,i)=>
+    '<g transform="translate(0 '+(61+i*40)+')"><g class="sheet" data-sheet="'+i+'"><use href="#plate"/><g transform="matrix(.95 .4 -.95 .4 150 -1) scale(2.25) translate(-12 -12)" stroke="currentColor" stroke-width="1.5" fill="none">'+paths[layer.icon]+'</g></g></g>'
+  ).reverse().join('');
+  function renderHero(){
+    syncMotion();
+    $('#hero-nodes').setAttribute('aria-label',v(['Order processing steps','مراحل معالجة الطلب']));
+    $('#hero-nodes').innerHTML=heroLayers.map((l,i)=>'<button class="system-node" type="button" data-layer="'+i+'">'+icon(l.icon)+'<span>'+esc(v(l.name))+'</span></button>').join('');
+    showLayer();
+  }
+  function showLayer(){
+    $$('.system-node').forEach((el,i)=>el.setAttribute('aria-pressed',String(i===heroIndex)));
+    $$('.sheet').forEach(el=>el.classList.toggle('active',Number(el.dataset.sheet)===heroIndex));
+    $('#hero-insight-name').textContent=(heroIndex+1)+' / '+order.length+' · '+v(heroLayers[heroIndex].name);
+    $('#hero-insight-text').textContent=v(order[heroIndex]);
+    $('#trace').textContent=t(status);
+    animateIn($('#hero-insight-text'));
+  }
+  function stopTrace(next='run'){
+    clearInterval(timer);timer=null;status=next;$('#trace').textContent=t(status);
+  }
+  $('#trace').onclick=()=>{
+    if(timer){stopTrace('resume');return}
+    if(status!=='resume')heroIndex=0;
+    status='stop';showLayer();
+    timer=setInterval(()=>{
+      heroIndex++;
+      if(heroIndex===order.length-1)stopTrace('again');
+      showLayer();
+    },4800)
+  };
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&timer)stopTrace('resume')});
   function renderTabs(){
     $('#project-tabs').innerHTML=data.projects.map(p=>`<button class="project-tab" type="button" role="tab" id="tab-${p.id}" aria-controls="case-panel" aria-selected="${p.id===current}" tabindex="${p.id===current?0:-1}" data-project="${p.id}"><strong>${esc(lang==='en'?p.label:p.arLabel)}</strong><small>${esc(v(p.kind))}</small><span class="tab-arrow" aria-hidden="true">↗</span></button>`).join('');
   }
-  function renderModule(){let m=project().modules[moduleIndex];$('#module-detail-title').textContent=v(m.name);$('#module-detail-text').textContent=v(m.text);$$('.module').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===moduleIndex)))}
-  function renderStep(){let p=project(),s=p.steps[step];$('#steps').innerHTML=p.steps.map((x,i)=>`<li><button class="step-button" type="button" data-step="${i}"${i===step?' aria-current="step"':''}><span class="step-circle">0${i+1}</span><span>${esc(v(x.name))}</span></button></li>`).join('');$('#step-count').textContent=`${String(step+1).padStart(2,'0')} ${t('stepOf')} ${String(p.steps.length).padStart(2,'0')}`;$('#step-title').textContent=v(s.title);$('#step-text').textContent=v(s.text);$('#previous-step').disabled=step===0;$('#next-step').disabled=step===p.steps.length-1;$('#step-meta').textContent=`${step+1} / ${p.steps.length}`}
+  function renderModule(){animateIn($('.module-detail'));let m=project().modules[moduleIndex];$('#module-detail-title').textContent=v(m.name);$('#module-detail-text').textContent=v(m.text);$$('.module').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===moduleIndex)))}
+  function renderStep(){animateIn($('.step-content'));let p=project(),s=p.steps[step];$('#steps').innerHTML=p.steps.map((x,i)=>`<li><button class="step-button" type="button" data-step="${i}"${i===step?' aria-current="step"':''}><span class="step-circle">0${i+1}</span><span>${esc(v(x.name))}</span></button></li>`).join('');$('#step-count').textContent=`${String(step+1).padStart(2,'0')} ${t('stepOf')} ${String(p.steps.length).padStart(2,'0')}`;$('#step-title').textContent=v(s.title);$('#step-text').textContent=v(s.text);$('#previous-step').disabled=step===0;$('#next-step').disabled=step===p.steps.length-1;$('#step-meta').textContent=`${step+1} / ${p.steps.length}`}
   function renderCase(){
     let p=project();renderTabs();$('#case-panel').setAttribute('aria-labelledby','tab-'+p.id);$('#project-kind').textContent=v(p.kind);$('#project-title').textContent=v(p.title);$('#project-summary').textContent=v(p.summary);$('#project-role').textContent=v(p.role);$('#project-contributions').innerHTML=p.contributions.map(x=>`<li>${esc(v(x))}</li>`).join('');$('#project-stack').innerHTML=p.stack.map(x=>`<span class="tag">${esc(x)}</span>`).join('');$('#map-hub').textContent=(lang==='en'?p.label:p.arLabel)+' / '+v(p.kind);$('#modules').innerHTML=p.modules.map((m,i)=>`<button class="module" type="button" data-module="${i}" aria-pressed="${i===moduleIndex}">${icon(m.icon)}<span>${esc(v(m.name))}</span></button>`).join('');$('#flow-title').textContent=v(p.flowName);$('#care-text').textContent=v(p.care);renderModule();renderStep();setMode(mode);$('#case-panel').classList.remove('js-reveal');requestAnimationFrame(()=>$('#case-panel').classList.add('js-reveal'));
   }
@@ -75,7 +152,10 @@
   }
   function render(){translate();renderHero();renderCase();renderLists()}
   $('#language').addEventListener('click',()=>{lang=lang==='en'?'ar':'en';try{localStorage.setItem('ya-portfolio-language',lang)}catch{}render()});
-  $('#hero-nodes').addEventListener('click',e=>{let b=e.target.closest('[data-layer]');if(b){heroIndex=Number(b.dataset.layer);renderHero();$('#hero-nodes').querySelector(`[data-layer="${heroIndex}"]`).focus()}});
+  $('#hero-nodes').addEventListener('click',e=>{
+    const b=e.target.closest('[data-layer]');
+    if(b){stopTrace();heroIndex=Number(b.dataset.layer);showLayer()}
+  });
   $('#project-tabs').addEventListener('click',e=>{let b=e.target.closest('[data-project]');if(b)selectProject(b.dataset.project,true)});
   $('#project-tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();let n=data.projects.findIndex(p=>p.id===current);if(e.key==='Home')n=0;else if(e.key==='End')n=data.projects.length-1;else{let delta=e.key==='ArrowRight'?1:-1;if(lang==='ar')delta*=-1;n=(n+delta+data.projects.length)%data.projects.length}selectProject(data.projects[n].id,true)});
   $('#modules').addEventListener('click',e=>{let b=e.target.closest('[data-module]');if(b){moduleIndex=Number(b.dataset.module);renderModule()}});
