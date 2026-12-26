@@ -771,6 +771,86 @@ window.PORTFOLIO = {
       ],
       "url": "https://elomda.xyz/",
       "dashboard": "https://admin.elomda.xyz/login"
+    },
+    {
+      "id": "crm",
+      "label": "CRM",
+      "arLabel": "CRM",
+      "kind": [
+        "Customer relations & clinic operations",
+        "إدارة العملاء وتشغيل العيادات"
+      ],
+      "overview": [
+        "A CRM and clinic operations system built from scratch, connecting customer follow-up, appointments, staff and financial workflows.",
+        "نظام CRM وتشغيل عيادات بنيته من الصفر، بيربط متابعة العملاء والحجوزات والموظفين والعمليات المالية."
+      ],
+      "features": [
+        [
+          "Lead assignment, call history, comments, follow-up reminders and spreadsheet import/export.",
+          "توزيع العملاء وسجل المكالمات والتعليقات وتذكيرات المتابعة واستيراد وتصدير الجداول."
+        ],
+        [
+          "Clinic appointments, visit history, doctor attendance and service catalogs.",
+          "مواعيد العيادات وسجل الزيارات وحضور الأطباء وكتالوج الخدمات."
+        ],
+        [
+          "Clinic collections, expenses, stock transfers, purchasing and lab usage tracking.",
+          "تحصيلات ومصروفات العيادات وتحويلات المخزون والمشتريات ومتابعة استهلاك المعمل."
+        ],
+        [
+          "Agent attendance, breaks, leave requests, salary reports and role-based permissions.",
+          "حضور الموظفين والاستراحات والإجازات وتقارير الرواتب والصلاحيات حسب الدور."
+        ]
+      ],
+      "stack": [
+        "PHP",
+        "Laravel",
+        "Blade",
+        "CRM",
+        "Inventory",
+        "Reporting"
+      ],
+      "fromScratch": true
+    },
+    {
+      "id": "kingbar",
+      "label": "King Bar",
+      "arLabel": "King Bar",
+      "kind": [
+        "Sales, inventory & order management",
+        "إدارة المبيعات والمخزون والطلبات"
+      ],
+      "overview": [
+        "A commerce and operations backend built from scratch, connecting customer ordering with sellers, warehouses, shipping and accounting.",
+        "نظام خلفي للتجارة والتشغيل بنيته من الصفر، بيربط طلبات العملاء بالمبيعات والمخازن والشحن والحسابات."
+      ],
+      "features": [
+        [
+          "Customer registration and OTP verification, product catalogs, favorites, addresses, cart and checkout APIs.",
+          "تسجيل العملاء والتحقق برمز OTP والكتالوج والمفضلة والعناوين وواجهات السلة وإتمام الطلب."
+        ],
+        [
+          "Order management, status history, spreadsheet import/export and point-of-sale orders.",
+          "إدارة الطلبات وسجل تغيير الحالات والاستيراد والتصدير وطلبات نقاط البيع."
+        ],
+        [
+          "Product units and offers, factory stock receipts, warehouse allocations and shipping-company stock.",
+          "وحدات المنتجات والعروض واستلام مخزون المصانع وتوزيع المخزون ومخزون شركات الشحن."
+        ],
+        [
+          "Customer follow-ups, repurchase reminders, seller attendance, salary reports and accounting ledgers.",
+          "متابعة العملاء وتذكيرات إعادة الشراء وحضور البائعين وتقارير الرواتب ودفاتر الحسابات."
+        ]
+      ],
+      "stack": [
+        "PHP",
+        "Laravel",
+        "REST APIs",
+        "OTP",
+        "Inventory",
+        "Accounting"
+      ],
+      "fromScratch": true
     }
   ],
   "other": [
