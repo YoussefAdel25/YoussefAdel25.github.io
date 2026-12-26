@@ -829,7 +829,8 @@ window.PORTFOLIO = {
           "Customers, orders, receipts, cashier shifts and inventory tools.",
           "العملاء والطلبات والإيصالات وورديات الكاشير وأدوات المخزون."
         ]
-      ]
+      ],
+      "url": "https://dietgo-food.com/"
     },
     {
       "name": "Al Emran Social Center",
