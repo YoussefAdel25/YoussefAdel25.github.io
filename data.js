@@ -881,7 +881,8 @@ window.PORTFOLIO = {
           "صلاحيات الفروع والمستخدمين والإشعارات والتصدير والأرشفة."
         ]
       ],
-      "url": "https://staff.safe-zonesa.com/"
+      "url": "https://staff.safe-zonesa.com/",
+      "fromScratch": true
     },
     {
       "name": "DietGo",
