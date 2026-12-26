@@ -289,3 +289,9 @@ body{background:radial-gradient(ellipse at 90% 5%,#47334b88,transparent 38%),rad
 .card-arrow{float:inline-end;font-size:27px;font-weight:400;color:#cfb7ef;transition:transform .25s,color .25s}
 .work-card:hover .card-arrow{transform:translate(3px,-3px);color:#f4c69b}
 @media(prefers-reduced-motion:reduce){.work-card:hover .card-arrow{transform:none}}
+
+/* Keep pointer feedback soft, with a compact keyboard focus indicator. */
+.work-card:focus-within{outline:none;border-color:#ffffff1b}
+.work-card:hover{border-color:#ffffff2e;box-shadow:0 15px 38px -24px #08091680}
+.card-link:focus-visible{outline:1px solid #dbbfee;outline-offset:6px;border-radius:3px}
+.card-link{border-radius:3px}
