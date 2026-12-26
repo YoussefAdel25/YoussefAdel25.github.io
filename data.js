@@ -810,7 +810,8 @@ window.PORTFOLIO = {
         "Inventory",
         "Reporting"
       ],
-      "fromScratch": true
+      "fromScratch": true,
+      "url": "https://crm.duayasolution.com/"
     },
     {
       "name": "King Bar",
@@ -848,7 +849,8 @@ window.PORTFOLIO = {
         "Inventory",
         "Accounting"
       ],
-      "fromScratch": true
+      "fromScratch": true,
+      "url": "https://kingbarcream.com/"
     },
     {
       "name": "SafeZone",
