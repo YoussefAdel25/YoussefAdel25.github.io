@@ -562,3 +562,41 @@ html[data-theme=light][dir=rtl] .cover-picture{mask-image:linear-gradient(to top
 @media(max-width:640px){.header-actions{gap:8px}.theme-toggle{width:30px;height:30px}.theme-toggle svg{width:16px;height:16px}.scratch-badge{margin-inline-start:0}}
 @media(max-width:365px){.header-actions{gap:6px}.brand{font-size:13px}.brand-mark{width:23px;height:23px}}
 @media(prefers-reduced-motion:reduce){.theme-toggle:hover{transform:none}html[data-theme=light] .cover h1{color:#182a43;background:none}}
+
+/* Light theme with deliberate contrast and a clear portrait. */
+html[data-theme=light]{--bg:#edf2f7;--ink:#142a43;--muted:#3e536c;--quiet:#4d6480;--accent:#234d7a;--border:#b5c5d84d}
+html[data-theme=light] body{background:radial-gradient(ellipse at 92% 4%,#c5d4e355,transparent 38%),linear-gradient(155deg,#f2f5f8,#e8eff6 52%,#edf2f8);color:#142a43}
+html[data-theme=light] .header{background:#edf2f7e0;border-bottom-color:#afc1d541}
+html[data-theme=light] .header.scrolled{background:#edf2f7f5;box-shadow:0 8px 30px #18385b0c}
+html[data-theme=light] .mast{background:radial-gradient(ellipse at 78% 43%,#d6d3ce45,transparent 60%)}
+html[data-theme=light] .cover h1{background:linear-gradient(105deg,#12263e 20%,#3d6085 45%,#12263e 68%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;font-weight:700}
+html[data-theme=light] .hero-statement{color:#1d3856;font-weight:500}
+html[data-theme=light] .cover-role{color:#335777}
+html[data-theme=light] .cover-loc,html[data-theme=light] .cover-scope,html[data-theme=light] .cover-contact{color:#405b78}
+html[data-theme=light] .cover-picture{mask-image:linear-gradient(to top,transparent 0%,black 12%,black 97%,transparent),linear-gradient(to right,transparent 0%,black 21%);mask-composite:intersect;filter:drop-shadow(0 14px 20px #102e4a0a)}
+html[data-theme=light][dir=rtl] .cover-picture{mask-image:linear-gradient(to top,transparent 0%,black 12%,black 97%,transparent),linear-gradient(to left,transparent 0%,black 21%);mask-composite:intersect}
+html[data-theme=light] .nav-contact,html[data-theme=light] .cover .work-link,html[data-theme=light] .copy-btn{background:#193d64;color:#fff;border-color:#193d64;box-shadow:0 7px 18px -10px #193d6460}
+html[data-theme=light] .nav-contact:hover,html[data-theme=light] .cover .work-link:hover,html[data-theme=light] .copy-btn:hover{background:#275780;color:#fff}
+html[data-theme=light] .work-card{background:linear-gradient(135deg,#fff,#f9fbfe);border-color:#a9bed44d;box-shadow:0 8px 28px -16px #2345682b}
+html[data-theme=light] .work-card:hover{background:#fff;border-color:#91aeca77;box-shadow:0 18px 40px -22px #244d7855}
+html[data-theme=light] .work-card:before{background:linear-gradient(115deg,transparent 25%,#87aad815 45%,transparent 65%);background-size:260% 100%}
+html[data-theme=light] .work-card:after{background:radial-gradient(400px circle at var(--spot-x,50%) var(--spot-y,0),#8aafdb17,transparent 75%)}
+html[data-theme=light] .work-card h3{color:#142f4f;font-weight:650}
+html[data-theme=light] .work-card p,html[data-theme=light] .work-card li{color:#3b526e}
+html[data-theme=light] .work-top,html[data-theme=light] .card-arrow{color:#3b608a}
+html[data-theme=light] .tag,html[data-theme=light] .skill-chip{color:#2c5179;background:#e6eef8;border-color:#bbcee347}
+html[data-theme=light] .scratch-badge{background:#e4edf7;border-color:#bbccdf77;color:#2b517a}
+html[data-theme=light] .dashboard-link,html[data-theme=light] .project-visit{color:#2b537e;text-decoration-color:#527cad66}
+html[data-theme=light] .tool-group{background:linear-gradient(140deg,#fff,#f5f8fc);border-color:#b8c9dc66;box-shadow:0 8px 25px -20px #1c416040}
+html[data-theme=light] .tool-group:hover{background:#fff}
+html[data-theme=light] .directory{border-color:#b2c3d777}
+html[data-theme=light] .directory details{border-color:#b2c3d755}
+html[data-theme=light] .directory summary:hover{background:#c7d8eb25}
+html[data-theme=light] .directory-details p,html[data-theme=light] .directory-details li{color:#3d5470}
+html[data-theme=light] .contact-section{background:linear-gradient(135deg,#dbe6f4aa,#e6edf75c);color:#152f4e}
+html[data-theme=light] .contact-section h2{color:#173655}
+html[data-theme=light] .contact-actions .email-link{background:linear-gradient(100deg,#1a3c63,#4e729b,#1a3c63);background-size:220% 100%;background-clip:text;-webkit-background-clip:text;color:transparent}
+html[data-theme=light] .live-scene{opacity:.95;mix-blend-mode:multiply}
+html[data-theme=light] .theme-toggle{background:#fff8;border-color:#8da7c34d;color:#244a76}
+html[data-theme=light] .reading-progress{background:linear-gradient(90deg,#234c77,#668cb5,#234c77)}
+@media(prefers-reduced-motion:reduce){html[data-theme=light] .cover h1{color:#12263e;background:none}html[data-theme=light] .contact-actions .email-link{color:#1a3c63;background:none}}
