@@ -326,3 +326,39 @@ body{background:radial-gradient(ellipse at 94% 5%,#1b569f55,transparent 39%),rad
 .header nav a:after{background:#a3d3ff}
 .cover a:focus-visible{outline-color:#a5d6ff}
 @media(max-width:640px){.cover-loc{font-size:2.35cqw;letter-spacing:.02em;gap:5px}.cover-loc:before{width:10px}[dir=rtl] .cover-loc{font-size:2.6cqw}}
+
+/* Quiet slate-blue palette and more visible motion. */
+:root{--bg:#111820;--ink:#edf0f5;--muted:#bac4d2;--quiet:#a8b5c6;--border:#a3b1c51f;--accent:#b4c9e3}
+body{background:radial-gradient(ellipse at 85% 8%,#536b8720,transparent 44%),linear-gradient(155deg,#111820,#1a2533 48%,#17212e 100%)}
+.header{background:#111820c9}.header.scrolled{background:#111820f2}
+.brand-mark,.cover-role,.cover-loc,.cover-contact svg,.card-arrow,.directory .plus{color:#b2c4dc}
+.nav-contact,.cover .work-link,.copy-btn{background:#c1cedf;color:#172333;border-color:#c1cedf}
+.nav-contact:hover,.cover .work-link:hover,.copy-btn:hover{background:#dde5ef;color:#172333}
+.cover-loc:before,.header nav a:after{background:#9bb0cc}
+.work-card{background:linear-gradient(135deg,#b9c9e30b,#b9c9e303);border-color:#b7c4d322}
+.work-top,.work-card:nth-child(2) .work-top,.work-card:nth-child(3) .work-top,.work-card:nth-child(4) .work-top{color:#b3c6df}
+.work-card p,.work-card li,.tool-group p,.directory-details li{color:#bdc8d7}
+.tag{background:#b7c6de08;border-color:#b0bdd01f;color:#c3cfdf}
+.email-link{color:#d0dce9}
+.contact-section{background:linear-gradient(120deg,#aabbd307,transparent)}
+.work-card:after{background:radial-gradient(400px circle at var(--spot-x,50%) var(--spot-y,0),#bacde514,transparent 75%)}
+.reading-progress{height:3px;background:linear-gradient(90deg,#6886ab,#bacde2)}
+.cover-lines{opacity:.3}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;width:70vw;height:70vw;max-width:1000px;max-height:1000px;border-radius:50%;background:radial-gradient(circle,#7896bc12,transparent 65%);top:-35%;right:-20%;animation:ambient-drift 19s ease-in-out infinite alternate}
+.ambient i:nth-child(2){top:35%;right:40%;animation-delay:-11s;animation-duration:24s}
+@keyframes ambient-drift{to{transform:translate(-16%,23%) scale(1.15)}}
+.cover h1{background:linear-gradient(105deg,#fafbfc 20%,#9baec7 45%,#fafbfc 68%);background-size:250% 100%;background-clip:text;-webkit-background-clip:text;color:transparent;animation:title-light 9s ease-in-out infinite}
+@keyframes title-light{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+.cover .work-link{position:relative;overflow:hidden}
+.cover .work-link:after{content:"";position:absolute;inset:-50% auto -50% -70%;width:45%;background:linear-gradient(90deg,transparent,#ffffff60,transparent);transform:skewX(-20deg);animation:button-sheen 6s ease-in-out infinite;pointer-events:none}
+@keyframes button-sheen{0%,65%{left:-70%}90%,100%{left:140%}}
+.work-card{transition:transform .35s cubic-bezier(.2,.75,.3,1),box-shadow .35s,border-color .35s}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .work-card:hover{transform:perspective(1000px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg)) translateY(-7px);box-shadow:0 20px 45px -25px #0009;border-color:#afc4df45}
+ .work-card:hover .work-top .icon{transform:translateY(-3px) rotate(-9deg)}
+ .work-top .icon{transition:transform .35s}
+ .tag{transition:background .25s,transform .25s}
+ .tag:hover{transform:translateY(-3px);background:#b7c6de16}
+}
+@media(prefers-reduced-motion:reduce){.ambient{display:none}.cover h1{animation:none;background:none;color:#edf0f5}.cover .work-link:after{display:none}}

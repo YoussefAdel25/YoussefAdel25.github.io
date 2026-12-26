@@ -40,13 +40,13 @@
       for(const entry of entries){
         if(!entry.isIntersecting)continue;
         entry.target.animate(
-          [{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'translateY(0)'}],
-          {duration:620,delay:Number(entry.target.dataset.stagger||0),easing:'cubic-bezier(.2,.75,.3,1)'});
+          [{opacity:0,transform:'translateY(40px) scale(.97)'},{opacity:1,transform:'translateY(0)'}],
+          {duration:850,delay:Number(entry.target.dataset.stagger||0),easing:'cubic-bezier(.2,.75,.3,1)'});
         revealObserver.unobserve(entry.target);
       }
     },{threshold:.06});
     $$('.work-card,.toolkit,.directory details,.section-heading,.contact-top').forEach((el,i)=>{
-      el.dataset.stagger=el.classList.contains('work-card')?String((i%2)*70):'0';
+      el.dataset.stagger=el.classList.contains('work-card')?String((i%2)*140):'0';
       revealObserver.observe(el);
     });
     $$('.directory details').forEach(el=>el.addEventListener('toggle',()=>{
@@ -60,9 +60,16 @@
     const card=e.target.closest('.work-card');
     if(!card)return;
     const r=card.getBoundingClientRect();
+    card.style.setProperty('--tilt-x',((.5-(e.clientY-r.top)/r.height)*4)+'deg');
+    card.style.setProperty('--tilt-y',(((e.clientX-r.left)/r.width-.5)*4)+'deg');
     card.style.setProperty('--spot-x',(e.clientX-r.left)+'px');
     card.style.setProperty('--spot-y',(e.clientY-r.top)+'px');
   },{passive:true});
+  document.addEventListener('pointerout',e=>{
+    const card=e.target.closest('.work-card');
+    if(card&&!card.contains(e.relatedTarget)){card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')}
+  });
+  const atmosphere=document.createElement('div');atmosphere.className='ambient';atmosphere.setAttribute('aria-hidden','true');atmosphere.innerHTML='<i></i><i></i>';document.body.prepend(atmosphere);
   const progress=document.createElement('div');
   progress.className='reading-progress';progress.setAttribute('aria-hidden','true');document.body.append(progress);
   let scrolling=false;
